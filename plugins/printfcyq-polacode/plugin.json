@@ -2,9 +2,9 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
   "type": "declarative",
-  "id": "cyq.polacode",
+  "id": "printfcyq.polacode",
   "name": "%plugin.name%",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "winc": ">=0.3.978",
   "license": "MIT",
   "description": "%plugin.description%",
@@ -212,7 +212,7 @@
     ],
     "buttons": [
       {
-        "command": "dialog:cyq.polacode.panel",
+        "command": "dialog:printfcyq.polacode.panel",
         "where": "toolbar",
         "title": "%button.panel%",
         "icon": "icons/polaroid.svg"
@@ -220,15 +220,15 @@
     ],
     "menus": [
       {
-        "command": "cyq.polacode.shot",
+        "command": "printfcyq.polacode.shot",
         "where": ["file", "tab", "editor"]
       },
       {
-        "command": "cyq.polacode.save",
+        "command": "printfcyq.polacode.save",
         "where": ["file", "tab", "editor"]
       },
       {
-        "command": "dialog:cyq.polacode.panel",
+        "command": "dialog:printfcyq.polacode.panel",
         "where": ["project", "editor"]
       }
     ],
@@ -242,13 +242,13 @@
             "title": "%dialog.panel.previewTitle%",
             "description": "%dialog.panel.previewDesc%",
             "label": "%dialog.panel.previewLabel%",
-            "command": "cyq.polacode.shot"
+            "command": "printfcyq.polacode.shot"
           },
           {
             "title": "%dialog.panel.saveTitle%",
             "description": "%dialog.panel.saveDesc%",
             "label": "%dialog.panel.saveLabel%",
-            "command": "cyq.polacode.save"
+            "command": "printfcyq.polacode.save"
           },
           "theme",
           "padding",

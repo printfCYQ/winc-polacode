@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 - 2026-12-27
+
+- 插件 id 由 `cyq.polacode` 变更为 `printfcyq.polacode`(与仓库主人 GitHub 账号一致,Registry 身份校验更清晰);目录同步更名为 `plugins/printfcyq-polacode/`。
+
 ## 0.9.0 - 2026-12-27
 
 - 工具栏三个并列按钮合并为**一个入口**(📷 图标):点开即截图面板,面板顶部是「渲染预览」「保存 PNG」两个按钮,下方是全部设置 —— 三个功能收进一个按钮,不再占据工具栏空间。

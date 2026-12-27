@@ -8,17 +8,17 @@ A declarative plugin for [Winc](https://github.com/DEEIX-AI/Winc) that renders c
 
 Use a Winc build that supports the [v1 plugin layout](https://github.com/DEEIX-AI/winc-registry/blob/main/docs/plugins/README.md).
 
-1. In Winc, open **Settings > Plugins > Add plugin**.
-2. Choose **Install from Git URL** and enter this repository, or pick **Load development plugin** and select the `plugins/printfcyq-polacode/` folder.
+1. In Winc, open **Settings > Plugins > Add plugin > Install from git repository**, add `https://github.com/printfCYQ/winc-polacode.git`, and the plugin found inside is installed automatically.
+2. Alternatively pick **Load development plugin** and select the `plugins/printfcyq-polacode/` folder.
 3. Enable the installed plugin and approve the programs it asks to start (`sh` / `powershell`, and `silicon`; `brew` on macOS for the built-in installer command).
 
 Installing from this repository's Git URL follows its default branch, so the plugin always matches the latest commit here.
 
 ## Plugins
 
-| Plugin   | Id                    | What it adds                                                                                                      |
-| -------- | --------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Polacode | `printfcyq.polacode`  | Screenshot preview (selection if any, else the whole file) as an image tab, PNG export, an in-editor panel dialog with padding, background color, image ratio, theme and window-control settings |
+| Plugin   | Id                    | Location                        | What it adds                                                                                                      |
+| -------- | --------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Polacode | `printfcyq.polacode`  | `plugins/printfcyq-polacode/`   | Screenshot preview (selection if any, else the whole file) as an image tab, PNG export, and an in-editor panel dialog with padding, background color, image ratio, theme and window-control settings |
 
 Commands are also registered in the command palette and the file / tab / editor / project context menus, and can be bound to shortcuts in Settings > Shortcuts.
 
@@ -65,17 +65,17 @@ Run `python3 -m unittest discover -s tests -v` to run the validator tests.
 
 使用支持 [v1 插件清单](https://github.com/DEEIX-AI/winc-registry/blob/main/docs/plugins/README.zh-CN.md) 的 Winc 构建。
 
-1. 在 Winc 中打开 **设置 → 插件 → 添加插件**。
-2. 选择 **从 Git 地址安装** 并填入本仓库地址;或选择 **加载开发插件** 并选中 `plugins/printfcyq-polacode/` 目录。
+1. 在 Winc 中打开 **设置 → 插件 → 添加插件 → 从 git 仓库安装**,添加 `https://github.com/printfCYQ/winc-polacode.git`,自动安装清单目录内找到的插件。
+2. 也可以选择 **加载开发插件** 并选中 `plugins/printfcyq-polacode/` 目录。
 3. 启用插件,并批准它要启动的程序(`sh` / `powershell`,以及 `silicon`;macOS 上还有内置安装命令使用的 `brew`)。
 
 从 Git 地址安装会跟随本仓库的默认分支,插件始终与这里的最新提交一致。
 
 ### 插件
 
-| 插件     | Id                    | 主要功能                                                                                     |
-| -------- | --------------------- | -------------------------------------------------------------------------------------------- |
-| Polacode | `printfcyq.polacode`  | 截图预览(选中代码优先,未选则整个文件,以图片标签页打开)、PNG 导出,以及编辑器内的截图面板对话框(padding、背景色、图片比例、主题、窗口控件) |
+| 插件     | Id                    | 位置 | 描述 |
+| -------- | --------------------- | ---- | ---- |
+| Polacode | `printfcyq.polacode`  | `plugins/printfcyq-polacode/` | 截图预览(选中代码优先,未选则整个文件,以图片标签页打开)、PNG 导出,以及编辑器内的截图面板对话框(padding、背景色、图片比例、主题、窗口控件) |
 
 命令同时注册在命令面板与文件/标签页/编辑器/项目右键菜单中,可在「设置 → 快捷键」里绑定快捷键。
 

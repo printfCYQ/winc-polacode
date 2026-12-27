@@ -41,10 +41,6 @@
   "setting.controls.show": "Show",
   "dialog.panel.title": "Polacode Screenshot",
   "dialog.panel.description": "Settings take effect immediately; the preview is written to the plugin's own data folder and never touches your project.",
-  "dialog.panel.previewTitle": "Render preview",
-  "dialog.panel.previewDesc": "Selection if any, else the whole file; opens as an image tab.",
   "dialog.panel.previewLabel": "Render preview",
-  "dialog.panel.saveTitle": "Save PNG",
-  "dialog.panel.saveDesc": "Selection if any, else the whole file; timestamped name, into Downloads or the configured folder.",
   "dialog.panel.saveLabel": "Save PNG"
 }

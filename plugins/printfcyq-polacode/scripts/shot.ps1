@@ -86,9 +86,6 @@ if ($Mode -in @('preview', 'save')) {
     if ($Mode -eq 'preview' -and -not $name) { Fail 'Polacode: missing preview file name.' }
     $tmp = [System.IO.Path]::GetTempFileName()
     try {
-        $stdinText = [Console]::In.ReadToEnd()
-        [System.IO.File]::WriteAllText($tmp, $stdinText, (New-Object System.Text.UTF8Encoding($false)))
-
         # No real selection when start equals end on both line and column -> render the whole file.
         $parts = ($selPos -split ':')
         $useSel = $false
@@ -99,6 +96,15 @@ if ($Mode -in @('preview', 'save')) {
         }
 
         if ($useSel) {
+            if (-not $Source) { Fail 'Polacode: the current file is not saved yet. Save it before taking a screenshot.' }
+            if (-not (Test-Path -LiteralPath $Source)) { Fail "Polacode: file not found: $Source" }
+            # Extract the selected lines (whole lines, per the reported line range).
+            $l1 = [int]$parts[0]
+            $l2 = [int]$parts[2]
+            $lines = [System.IO.File]::ReadAllLines($Source)
+            if ($l1 -lt 1 -or $l2 -gt $lines.Count) { Fail 'Polacode: selection is out of the file bounds.' }
+            $selected = ($lines[($l1 - 1)..($l2 - 1)] -join "`n") + "`n"
+            [System.IO.File]::WriteAllText($tmp, $selected, (New-Object System.Text.UTF8Encoding($false)))
             $rSrc = $tmp
             $rLang = Get-LangFromPath $Source
             if (-not $rLang) { $rLang = 'txt' }

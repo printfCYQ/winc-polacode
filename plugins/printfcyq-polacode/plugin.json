@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "printfcyq.polacode",
   "name": "%plugin.name%",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "winc": ">=0.3.978",
   "license": "MIT",
   "description": "%plugin.description%",
@@ -190,7 +190,6 @@
           "POLA_CONTROLS": "${setting:hideWindowControls}"
         },
         "in": "background",
-        "stdin": "selection",
         "save": "file",
         "output": { "to": "notify" }
       },
@@ -248,7 +247,6 @@
           "POLA_CONTROLS": "${setting:hideWindowControls}"
         },
         "in": "background",
-        "stdin": "selection",
         "save": "file",
         "output": { "to": "notify" }
       },
@@ -290,18 +288,6 @@
         "title": "%dialog.panel.title%",
         "description": "%dialog.panel.description%",
         "fields": [
-          {
-            "title": "%dialog.panel.previewTitle%",
-            "description": "%dialog.panel.previewDesc%",
-            "label": "%dialog.panel.previewLabel%",
-            "command": "printfcyq.polacode.shot"
-          },
-          {
-            "title": "%dialog.panel.saveTitle%",
-            "description": "%dialog.panel.saveDesc%",
-            "label": "%dialog.panel.saveLabel%",
-            "command": "printfcyq.polacode.save"
-          },
           "theme",
           "paddingColorPreset",
           {
@@ -316,7 +302,19 @@
           "padding",
           "imageRatio",
           "hideWindowControls"
-        ]
+        ],
+        "footer": {
+          "right": [
+            {
+              "title": "%dialog.panel.previewLabel%",
+              "command": "printfcyq.polacode.shot"
+            },
+            {
+              "title": "%dialog.panel.saveLabel%",
+              "command": "printfcyq.polacode.save"
+            }
+          ]
+        }
       }
     ]
   }

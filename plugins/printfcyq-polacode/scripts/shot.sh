@@ -167,9 +167,8 @@ case $MODE in
 
     tmp=$(mktemp)
     trap cleanup EXIT
-    cat > "$tmp"
 
-    # 无选区时 Winc 的选区起止行列都等于光标位置 → 渲染整个文件;否则渲染选区
+    # 无选区时 Winc 的选区起止行列都等于光标位置 → 渲染整个文件;否则按行截取选区
     L1=${SELPOS%%:*}
     _rest=${SELPOS#*:}
     C1=${_rest%%:*}
@@ -183,6 +182,17 @@ case $MODE in
     fi
 
     if [ "$USESEL" = 1 ]; then
+      if [ -z "$SRC" ]; then
+        die "Polacode: 当前文件尚未保存,请先保存再截图。"
+      fi
+      [ -f "$SRC" ] || die "Polacode: 找不到文件 $SRC。"
+      if [ "$L1" -gt "$L2" ]; then
+        _s=$L1
+        L1=$L2
+        L2=$_s
+      fi
+      # 按 Winc 报告的起止行截取选区(整行;保存文档后与文件内容一致)
+      sed -n "${L1},${L2}p" "$SRC" > "$tmp" || die "Polacode: 读取选区失败。"
       R_SRC=$tmp
       R_LANG=$(lang_of "$SRC")
       if [ -z "$R_LANG" ]; then

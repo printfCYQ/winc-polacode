@@ -41,10 +41,6 @@
   "setting.controls.show": "显示",
   "dialog.panel.title": "Polacode 截图",
   "dialog.panel.description": "设置即改即生效;预览写入插件自己的数据目录,不占用项目文件。",
-  "dialog.panel.previewTitle": "渲染预览",
-  "dialog.panel.previewDesc": "选中代码优先,未选则整个文件;以图片标签页打开。",
   "dialog.panel.previewLabel": "渲染预览",
-  "dialog.panel.saveTitle": "保存 PNG",
-  "dialog.panel.saveDesc": "选中代码优先,未选则整个文件;时间戳命名,保存到下载文件夹或设置的目录。",
   "dialog.panel.saveLabel": "保存 PNG"
 }

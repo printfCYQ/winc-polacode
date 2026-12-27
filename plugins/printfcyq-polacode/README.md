@@ -2,6 +2,8 @@
 
 Render code into a PNG screenshot inside the [Winc](https://winc.si) editor window, in the spirit of Polacode for VS Code. Rendering is done by the local [silicon](https://github.com/Aloxaf/silicon) binary; the preview opens as an **image tab** (zoomable, split-view friendly) and a **screenshot panel** dialog keeps the settings in one place. Everything runs inside the editor window - no external windows, no browser.
 
+![Polacode screenshot panel](../../docs/images/panel.png)
+
 ## Workflow (all inside the editor)
 
 | Command / button | Description |

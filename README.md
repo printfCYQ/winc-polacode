@@ -2,6 +2,8 @@
 
 A declarative plugin for [Winc](https://github.com/DEEIX-AI/Winc) that renders code into beautiful PNG screenshots, right inside the editor: the selection wins over the whole file, the preview opens as an image tab, and every setting lives in the in-editor screenshot panel. Rendering is done by the local [silicon](https://github.com/Aloxaf/silicon) binary - the plugin never downloads or installs anything by itself.
 
+![Polacode 截图面板](docs/images/panel.png)
+
 简体中文说明见下方[简体中文](#简体中文)章节。
 
 ## Install

@@ -2,6 +2,8 @@
 
 在 [Winc](https://winc.si) 编辑器窗口内把代码渲染成 PNG 截图,体验对标 VS Code 的 Polacode:渲染由本机的 [silicon](https://github.com/Aloxaf/silicon) 完成,预览以**图片标签页**打开(可缩放、可分屏对照),并提供**截图面板**对话框集中调整设置。**一切都在编辑器窗口内完成,不依赖任何外部窗口或浏览器。**
 
+![Polacode 截图面板](../../docs/images/panel.png)
+
 ## 工作流(都在编辑器内)
 
 | 命令 / 按钮 | 说明 |

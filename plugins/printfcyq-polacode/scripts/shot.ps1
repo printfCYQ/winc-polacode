@@ -63,7 +63,13 @@ function Resolve-Output([string]$dir, [string]$name, [string]$saveAs) {
 
 $transparent = ($env:POLA_TRANSPARENT -eq 'true')
 $controls = ($env:POLA_CONTROLS -eq 'true')
-$bgColor = $env:POLA_BG
+$bgPreset = $env:POLA_BG_PRESET
+$bgCustom = $env:POLA_BG_CUSTOM
+if ($bgPreset -eq 'custom') {
+    $bgColor = if ($bgCustom) { $bgCustom } else { '#ffffff' }
+} else {
+    $bgColor = $bgPreset
+}
 $ratio = $env:POLA_RATIO
 if (-not $ratio) { $ratio = 'auto' }
 $padH = $env:POLA_PADDING

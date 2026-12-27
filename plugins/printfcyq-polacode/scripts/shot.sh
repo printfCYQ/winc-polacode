@@ -148,7 +148,12 @@ case $MODE in
 
     TRANSPARENT=${POLA_TRANSPARENT:-false}
     CONTROLS=${POLA_CONTROLS:-false}
-    BGCOLOR=${POLA_BG:-}
+    BG_PRESET=${POLA_BG_PRESET:-}
+    BG_CUSTOM=${POLA_BG_CUSTOM:-}
+    case $BG_PRESET in
+      custom) BGCOLOR=${BG_CUSTOM:-#ffffff} ;;
+      ""|*) BGCOLOR=$BG_PRESET ;;
+    esac
     RATIO=${POLA_RATIO:-auto}
     PH=${POLA_PADDING:-80}
     case $PH in
@@ -229,17 +234,23 @@ case $MODE in
       fi
     fi
 
-    # 预览文件(以点开头)由 Winc 以图片标签页打开;保存模式用系统看图程序打开
-    case $(basename "$OUT") in
-      .*) ;;
-      *)
-        if command -v open >/dev/null 2>&1 && [ "$(uname -s)" = Darwin ]; then
-          open "$OUT" >/dev/null 2>&1 || true
-        elif command -v xdg-open >/dev/null 2>&1; then
-          xdg-open "$OUT" >/dev/null 2>&1 || true
-        fi
-        ;;
-    esac
+    # 预览:优先用 winc 命令行打开到正在运行的 Winc 窗口;保存模式用系统看图程序打开
+    if [ "$MODE" = "preview" ]; then
+      if command -v winc >/dev/null 2>&1; then
+        winc "$OUT" >/dev/null 2>&1 || true
+      fi
+    else
+      case $(basename "$OUT") in
+        .*) ;;
+        *)
+          if command -v open >/dev/null 2>&1 && [ "$(uname -s)" = Darwin ]; then
+            open "$OUT" >/dev/null 2>&1 || true
+          elif command -v xdg-open >/dev/null 2>&1; then
+            xdg-open "$OUT" >/dev/null 2>&1 || true
+          fi
+          ;;
+      esac
+    fi
     if [ "$MODE" = "preview" ]; then
       printf '预览已更新:%s\n' "$OUT"
     else
@@ -260,7 +271,12 @@ SAVEAS=${6:-}
 
 TRANSPARENT=${POLA_TRANSPARENT:-false}
 CONTROLS=${POLA_CONTROLS:-false}
-BGCOLOR=${POLA_BG:-}
+BG_PRESET=${POLA_BG_PRESET:-}
+BG_CUSTOM=${POLA_BG_CUSTOM:-}
+case $BG_PRESET in
+  custom) BGCOLOR=${BG_CUSTOM:-#ffffff} ;;
+  ""|*) BGCOLOR=$BG_PRESET ;;
+esac
 RATIO=${POLA_RATIO:-auto}
 PH=${POLA_PADDING:-80}
 case $PH in

@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "printfcyq.polacode",
   "name": "%plugin.name%",
-  "version": "0.9.1",
+  "version": "0.9.3",
   "winc": ">=0.3.978",
   "license": "MIT",
   "description": "%plugin.description%",
@@ -40,18 +40,64 @@
         "key": "theme",
         "title": "%setting.theme.title%",
         "description": "%setting.theme.description%",
-        "type": "string",
-        "default": "Dracula"
+        "type": "choice",
+        "default": "OneHalfDark",
+        "options": [
+          "OneHalfDark",
+          "Dracula",
+          "Solarized (dark)",
+          "Solarized (light)",
+          "base16-ocean.dark",
+          "base16-eighties.dark",
+          "base16-mocha.dark",
+          "base16-ocean.light",
+          "InspiredGitHub"
+        ],
+        "discover": {
+          "command": {
+            "command": "silicon",
+            "args": ["--list-themes"]
+          }
+        }
       },
       {
         "key": "padding",
         "title": "%setting.padding.title%",
         "description": "%setting.padding.description%",
         "type": "number",
-        "default": 80,
+        "default": 50,
         "min": 0,
         "max": 1000,
         "integer": true
+      },
+      {
+        "key": "paddingColorPreset",
+        "title": "%setting.paddingColorPreset.title%",
+        "description": "%setting.paddingColorPreset.description%",
+        "type": "choice",
+        "default": "#1e1e2e",
+        "options": [
+          "#ffffff",
+          "#1e1e2e",
+          "#f2f2f2",
+          "#f5d9a8",
+          "#a18cd1",
+          "#0f172a",
+          "#fca5a5",
+          "#34d399",
+          "custom"
+        ],
+        "optionLabels": [
+          "%setting.paddingColorPreset.white%",
+          "%setting.paddingColorPreset.void%",
+          "%setting.paddingColorPreset.silver%",
+          "%setting.paddingColorPreset.sand%",
+          "%setting.paddingColorPreset.dusk%",
+          "%setting.paddingColorPreset.navy%",
+          "%setting.paddingColorPreset.rose%",
+          "%setting.paddingColorPreset.mint%",
+          "%setting.paddingColorPreset.custom%"
+        ]
       },
       {
         "key": "paddingColor",
@@ -66,8 +112,10 @@
         "key": "transparentBackground",
         "title": "%setting.transparent.title%",
         "description": "%setting.transparent.description%",
-        "type": "boolean",
-        "default": false
+        "type": "choice",
+        "default": "false",
+        "options": ["true", "false"],
+        "optionLabels": ["%setting.transparent.on%", "%setting.transparent.off%"]
       },
       {
         "key": "imageRatio",
@@ -81,8 +129,10 @@
         "key": "hideWindowControls",
         "title": "%setting.controls.title%",
         "description": "%setting.controls.description%",
-        "type": "boolean",
-        "default": true
+        "type": "choice",
+        "default": "false",
+        "options": ["true", "false"],
+        "optionLabels": ["%setting.controls.hide%", "%setting.controls.show%"]
       }
     ],
     "commands": [
@@ -100,7 +150,7 @@
             "${plugin:dir}/scripts/shot.sh",
             "preview",
             "${file:path}",
-            "${file:dir}",
+            "${plugin:dir}",
             "${setting:theme}",
             ".polacode-preview.png",
             "",
@@ -110,7 +160,7 @@
             "${plugin:dir}/scripts/shot.sh",
             "preview",
             "${file:path}",
-            "${file:dir}",
+            "${plugin:dir}",
             "${setting:theme}",
             ".polacode-preview.png",
             "",
@@ -124,7 +174,7 @@
             "${plugin:dir}/scripts/shot.ps1",
             "preview",
             "${file:path}",
-            "${file:dir}",
+            "${plugin:dir}",
             "${setting:theme}",
             ".polacode-preview.png",
             "",
@@ -133,7 +183,8 @@
         },
         "env": {
           "POLA_PADDING": "${setting:padding}",
-          "POLA_BG": "${setting:paddingColor}",
+          "POLA_BG_PRESET": "${setting:paddingColorPreset}",
+          "POLA_BG_CUSTOM": "${setting:paddingColor}",
           "POLA_TRANSPARENT": "${setting:transparentBackground}",
           "POLA_RATIO": "${setting:imageRatio}",
           "POLA_CONTROLS": "${setting:hideWindowControls}"
@@ -141,7 +192,7 @@
         "in": "background",
         "stdin": "selection",
         "save": "file",
-        "output": { "to": "open", "path": "${file:dir}/.polacode-preview.png" }
+        "output": { "to": "notify" }
       },
       {
         "id": "save",
@@ -190,7 +241,8 @@
         },
         "env": {
           "POLA_PADDING": "${setting:padding}",
-          "POLA_BG": "${setting:paddingColor}",
+          "POLA_BG_PRESET": "${setting:paddingColorPreset}",
+          "POLA_BG_CUSTOM": "${setting:paddingColor}",
           "POLA_TRANSPARENT": "${setting:transparentBackground}",
           "POLA_RATIO": "${setting:imageRatio}",
           "POLA_CONTROLS": "${setting:hideWindowControls}"
@@ -251,9 +303,17 @@
             "command": "printfcyq.polacode.save"
           },
           "theme",
-          "padding",
-          "paddingColor",
+          "paddingColorPreset",
+          {
+            "key": "paddingColor",
+            "when": {
+              "values": {
+                "paddingColorPreset": "custom"
+              }
+            }
+          },
           "transparentBackground",
+          "padding",
           "imageRatio",
           "hideWindowControls"
         ]

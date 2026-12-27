@@ -1,0 +1,263 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "cyq.polacode",
+  "name": "%plugin.name%",
+  "version": "0.9.0",
+  "winc": ">=0.3.978",
+  "license": "MIT",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "sh", "args": ["${plugin:dir}/scripts/shot.sh"] },
+    {
+      "kind": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${plugin:dir}/scripts/shot.ps1"]
+    },
+    { "kind": "process", "command": "silicon" },
+    { "kind": "process", "command": "brew" }
+  ],
+  "requires": [
+    {
+      "program": "silicon",
+      "message": "%requires.silicon.message%",
+      "url": "https://github.com/Aloxaf/silicon",
+      "install": "install-silicon"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "outputFolder",
+        "title": "%setting.outputFolder.title%",
+        "description": "%setting.outputFolder.description%",
+        "type": "folder",
+        "default": "",
+        "placeholder": "%setting.outputFolder.placeholder%"
+      },
+      {
+        "key": "theme",
+        "title": "%setting.theme.title%",
+        "description": "%setting.theme.description%",
+        "type": "string",
+        "default": "Dracula"
+      },
+      {
+        "key": "padding",
+        "title": "%setting.padding.title%",
+        "description": "%setting.padding.description%",
+        "type": "number",
+        "default": 80,
+        "min": 0,
+        "max": 1000,
+        "integer": true
+      },
+      {
+        "key": "paddingColor",
+        "title": "%setting.paddingColor.title%",
+        "description": "%setting.paddingColor.description%",
+        "type": "string",
+        "default": "#ffffff",
+        "pattern": "^#[0-9A-Fa-f]{3,8}$",
+        "patternMessage": "%setting.paddingColor.patternMessage%"
+      },
+      {
+        "key": "transparentBackground",
+        "title": "%setting.transparent.title%",
+        "description": "%setting.transparent.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "imageRatio",
+        "title": "%setting.ratio.title%",
+        "description": "%setting.ratio.description%",
+        "type": "choice",
+        "default": "auto",
+        "options": ["auto", "1:1", "4:3", "3:4", "16:9", "9:16", "2.35:1"]
+      },
+      {
+        "key": "hideWindowControls",
+        "title": "%setting.controls.title%",
+        "description": "%setting.controls.description%",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "commands": [
+      {
+        "id": "shot",
+        "title": "%command.shot%",
+        "shell": false,
+        "command": {
+          "macos": "sh",
+          "linux": "sh",
+          "windows": "powershell"
+        },
+        "args": {
+          "macos": [
+            "${plugin:dir}/scripts/shot.sh",
+            "preview",
+            "${file:path}",
+            "${file:dir}",
+            "${setting:theme}",
+            ".polacode-preview.png",
+            "",
+            "${selection:startLine}:${selection:startColumn}:${selection:endLine}:${selection:endColumn}"
+          ],
+          "linux": [
+            "${plugin:dir}/scripts/shot.sh",
+            "preview",
+            "${file:path}",
+            "${file:dir}",
+            "${setting:theme}",
+            ".polacode-preview.png",
+            "",
+            "${selection:startLine}:${selection:startColumn}:${selection:endLine}:${selection:endColumn}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${plugin:dir}/scripts/shot.ps1",
+            "preview",
+            "${file:path}",
+            "${file:dir}",
+            "${setting:theme}",
+            ".polacode-preview.png",
+            "",
+            "${selection:startLine}:${selection:startColumn}:${selection:endLine}:${selection:endColumn}"
+          ]
+        },
+        "env": {
+          "POLA_PADDING": "${setting:padding}",
+          "POLA_BG": "${setting:paddingColor}",
+          "POLA_TRANSPARENT": "${setting:transparentBackground}",
+          "POLA_RATIO": "${setting:imageRatio}",
+          "POLA_CONTROLS": "${setting:hideWindowControls}"
+        },
+        "in": "background",
+        "stdin": "selection",
+        "save": "file",
+        "output": { "to": "open", "path": "${file:dir}/.polacode-preview.png" }
+      },
+      {
+        "id": "save",
+        "title": "%command.save%",
+        "shell": false,
+        "command": {
+          "macos": "sh",
+          "linux": "sh",
+          "windows": "powershell"
+        },
+        "args": {
+          "macos": [
+            "${plugin:dir}/scripts/shot.sh",
+            "save",
+            "${file:path}",
+            "${setting:outputFolder}",
+            "${setting:theme}",
+            "",
+            "",
+            "${selection:startLine}:${selection:startColumn}:${selection:endLine}:${selection:endColumn}"
+          ],
+          "linux": [
+            "${plugin:dir}/scripts/shot.sh",
+            "save",
+            "${file:path}",
+            "${setting:outputFolder}",
+            "${setting:theme}",
+            "",
+            "",
+            "${selection:startLine}:${selection:startColumn}:${selection:endLine}:${selection:endColumn}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${plugin:dir}/scripts/shot.ps1",
+            "save",
+            "${file:path}",
+            "${setting:outputFolder}",
+            "${setting:theme}",
+            "",
+            "",
+            "${selection:startLine}:${selection:startColumn}:${selection:endLine}:${selection:endColumn}"
+          ]
+        },
+        "env": {
+          "POLA_PADDING": "${setting:padding}",
+          "POLA_BG": "${setting:paddingColor}",
+          "POLA_TRANSPARENT": "${setting:transparentBackground}",
+          "POLA_RATIO": "${setting:imageRatio}",
+          "POLA_CONTROLS": "${setting:hideWindowControls}"
+        },
+        "in": "background",
+        "stdin": "selection",
+        "save": "file",
+        "output": { "to": "notify" }
+      },
+      {
+        "id": "install-silicon",
+        "title": "%command.installSilicon%",
+        "shell": false,
+        "command": "brew",
+        "args": ["install", "silicon"],
+        "in": "terminal",
+        "platforms": ["macos"]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "dialog:cyq.polacode.panel",
+        "where": "toolbar",
+        "title": "%button.panel%",
+        "icon": "icons/polaroid.svg"
+      }
+    ],
+    "menus": [
+      {
+        "command": "cyq.polacode.shot",
+        "where": ["file", "tab", "editor"]
+      },
+      {
+        "command": "cyq.polacode.save",
+        "where": ["file", "tab", "editor"]
+      },
+      {
+        "command": "dialog:cyq.polacode.panel",
+        "where": ["project", "editor"]
+      }
+    ],
+    "dialogs": [
+      {
+        "id": "panel",
+        "title": "%dialog.panel.title%",
+        "description": "%dialog.panel.description%",
+        "fields": [
+          {
+            "title": "%dialog.panel.previewTitle%",
+            "description": "%dialog.panel.previewDesc%",
+            "label": "%dialog.panel.previewLabel%",
+            "command": "cyq.polacode.shot"
+          },
+          {
+            "title": "%dialog.panel.saveTitle%",
+            "description": "%dialog.panel.saveDesc%",
+            "label": "%dialog.panel.saveLabel%",
+            "command": "cyq.polacode.save"
+          },
+          "theme",
+          "padding",
+          "paddingColor",
+          "transparentBackground",
+          "imageRatio",
+          "hideWindowControls"
+        ]
+      }
+    ]
+  }
+}

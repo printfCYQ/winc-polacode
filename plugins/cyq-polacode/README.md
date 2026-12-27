@@ -55,7 +55,7 @@ WSL and SSH remote projects work too: commands run on the project's host.
 
 ## Install (development)
 
-1. Winc -> Settings -> Plugins -> Add Plugin -> Load development plugin, and pick the plugin folder (`plugins/polacode/`).
+1. Winc -> Settings -> Plugins -> Add Plugin -> Load development plugin, and pick the plugin folder (`plugins/cyq-polacode/`).
 2. Enable the plugin and approve the declared programs (`sh` on macOS/Linux, `powershell` on Windows, plus `silicon`; `brew` on macOS).
 3. Manifest and script changes reload automatically.
 

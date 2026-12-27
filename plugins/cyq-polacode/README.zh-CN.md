@@ -55,7 +55,7 @@ WSL、SSH 远程项目同样可用:命令在项目所在主机上执行。
 
 ## 安装(开发加载)
 
-1. Winc →「设置 → 插件 → 添加插件 → 加载开发插件」,选择插件目录(`plugins/polacode/`)。
+1. Winc →「设置 → 插件 → 添加插件 → 加载开发插件」,选择插件目录(`plugins/cyq-polacode/`)。
 2. 启用插件,并批准声明的程序(macOS/Linux 为 `sh`,Windows 为 `powershell`,以及 `silicon`;macOS 上还有 `brew`)。
 3. 之后修改清单或脚本会实时重新加载。
 
@@ -71,7 +71,7 @@ WSL、SSH 远程项目同样可用:命令在项目所在主机上执行。
 ```
 winc-plugin/                 # 工作区根目录
 └── plugins/
-    └── polacode/            # 插件工程(官方约定:一个目录放一个插件)
+    └── cyq-polacode/        # 插件工程(官方约定:一个目录放一个插件,目录名用 id 的短横线形式)
         ├── plugin.json      # v1 清单(manifestVersion 1, type declarative)
         ├── scripts/
         │   ├── shot.sh      # macOS/Linux 脚本(POSIX sh)
@@ -88,7 +88,7 @@ winc-plugin/                 # 工作区根目录
 
 ## 发布到 Winc Registry
 
-1. 把整个仓库(保持 `plugins/polacode/` 布局)推送到自己的 GitHub 仓库。
+1. 把整个仓库(保持 `plugins/cyq-polacode/` 布局)推送到自己的 GitHub 仓库。
 2. 在 [DEEIX-AI/winc-registry](https://github.com/DEEIX-AI/winc-registry) 提交拉取请求,添加 `plugins/<id>.toml`,固定目录、版本和完整提交 SHA。
 3. CI 会校验清单结构、必需文件、翻译和文件摘要;维护者审查命令与权限后合并。
 

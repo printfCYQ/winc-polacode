@@ -8,11 +8,11 @@ Render code into a PNG screenshot inside the [Winc](https://winc.si) editor wind
 
 | Command / button | Description |
 | --- | --- |
-| Polacode: Screenshot Preview (📷 toolbar) | **Renders the selection if any, otherwise the whole file**; the result overwrites `.polacode-preview.png` next to the file and opens as an image tab |
+| Polacode: Screenshot Preview (📷 toolbar) | **Renders the selection if any, otherwise the whole file**; the result overwrites `.polacode-preview.png` in the plugin data folder and opens as an image tab |
 | Polacode: Save Screenshot PNG (💾 toolbar) | Same selection logic, saved with a timestamped name into Downloads (or the Output folder setting) and opened with the system viewer |
 | Polacode Screenshot (📷 the only toolbar button) | Opens the screenshot panel: "Render preview" and "Save PNG" buttons on top, with theme, padding, padding color, transparent background, image ratio and window controls below - three functions in one button, no toolbar clutter |
 
-Tweak a setting -> click "Render preview" -> the image tab refreshes; click again to re-render. 📷 opens the same panel directly. The screenshot/save commands remain in the command palette and context menus (file/tab/editor/project) and can be bound to shortcuts in Settings -> Shortcuts.
+Tweak a setting -> click "Render preview" -> the image tab refreshes; click again to re-render. 📷 opens the same panel directly. Opening prefers the `winc` command and falls back to the system viewer with a hint when it is missing; **the preview requires a local project** (remote / WSL is not supported yet), while "Save PNG" works everywhere. Script messages switch between English and Chinese following the system language. The screenshot/save commands remain in the command palette and context menus (file/tab/editor/project) and can be bound to shortcuts in Settings -> Shortcuts.
 
 ## Selection detection
 
@@ -28,18 +28,18 @@ No source-picking dialogs.
 | Setting | Default | Description |
 | --- | --- | --- |
 | Output folder | empty (Downloads) | Default location for Save Screenshot PNG |
-| Theme | `Dracula` | The `--theme` argument of silicon; `silicon --list-themes` lists themes |
-| Padding | `80` | Outer padding in pixels (`--pad-horiz` / `--pad-vert`), 0-1000 |
-| Padding color | `#ffffff` | Padding and background color (`--background`), `#RGB(A)` / `#RRGGBB(AA)` |
+| Theme | `OneHalfDark` | The `--theme` argument of silicon; the dropdown lists every theme installed on this machine (`silicon --list-themes`), with common themes as fallback |
+| Padding | `50` | Outer padding in pixels (`--pad-horiz` / `--pad-vert`), 0-1000 |
+| Background | Void `#1e1e2e` | An eight-preset dropdown for the padding and background color (`--background`) plus a custom hex field; supports `#RGB(A)` / `#RRGGBB(AA)` |
 | Transparent background | off | Fully transparent background (`--background '#fff0'`), overrides the padding color |
 | Image ratio | `auto` | auto / 1:1 / 4:3 / 3:4 / 16:9 / 9:16 / 2.35:1 (two-pass padding adaptation, never crops) |
-| Hide window controls | on | Skips the macOS-style window buttons |
+| Hide window controls | show | Renders the macOS-style window buttons by default; switch to hide (`--no-window-controls`) |
 
 Settings live under Settings -> Plugins -> Polacode and inside the screenshot panel dialog.
 
 ## Preview file
 
-The preview is always written to `.polacode-preview.png` next to the current file (overwritten each time, no clutter); add it to `.gitignore`. Use the 💾 button or the save command to keep a real copy.
+The preview is always written to `.polacode-preview.png` inside **the plugin's own data folder** (overwritten each time, no clutter, and never touches your project; for development loading it lives in the plugin source folder and is git-ignored). Opening is done by the script through the `winc` command; when the `winc` command is missing it falls back to the system viewer with a hint. Use the 💾 button or the save command to keep a real copy.
 
 ## Requirements
 
@@ -53,7 +53,7 @@ The preview is always written to `.polacode-preview.png` next to the current fil
 
 Ubuntu dependencies: `sudo apt install expat libxml2-dev pkg-config libasound2-dev libssl-dev cmake libfreetype6-dev libexpat1-dev libxcb-composite0-dev libharfbuzz-dev libfontconfig1-dev g++`
 
-WSL and SSH remote projects work too: commands run on the project's host.
+"Save PNG" also works on remote / WSL projects (commands run on the project's host); the preview depends on the plugin data folder and is limited to local projects.
 
 ## Install (development)
 

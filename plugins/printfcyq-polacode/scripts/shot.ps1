@@ -176,13 +176,24 @@ if ($Mode -in @('preview', 'save')) {
             }
         }
 
-        $leaf = Split-Path -Leaf $out
-        if (-not $leaf.StartsWith('.')) {
-            try { Invoke-Item -LiteralPath $out } catch { }
-        }
         if ($Mode -eq 'preview') {
-            Write-Output "Preview updated: $out"
+            $opened = $false
+            $wincCmd = Get-Command 'winc' -ErrorAction SilentlyContinue
+            if ($wincCmd) {
+                try {
+                    & winc $out 2>$null | Out-Null
+                    if ($LASTEXITCODE -eq 0) { $opened = $true }
+                } catch { }
+            }
+            if ($opened) {
+                Write-Output "Preview opened in the Winc editor: $out"
+            } else {
+                try { Invoke-Item -LiteralPath $out } catch { }
+                Write-Output "Preview updated: $out"
+                Write-Output 'Tip: install the winc command (command palette: Shell command - Install winc command) to open previews inside the Winc editor.'
+            }
         } else {
+            try { Invoke-Item -LiteralPath $out } catch { }
             Write-Output "Saved: $out"
         }
     } finally {

@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "printfcyq.polacode",
   "name": "%plugin.name%",
-  "version": "0.9.4",
+  "version": "1.0.0",
   "winc": ">=0.3.978",
   "license": "MIT",
   "description": "%plugin.description%",
